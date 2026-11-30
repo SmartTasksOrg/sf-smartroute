@@ -24,6 +24,14 @@ def _demo_dir():
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except (ValueError, FileNotFoundError, json.JSONDecodeError, OSError, KeyError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+
+def _main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     if "--version" in argv:
         print(f"SmartRoute {__version__}"); return 0
